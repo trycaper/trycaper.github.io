@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAPER – Fabric client for Minecraft 1.21.11</title>
+<meta name="description" content="CAPER is a free Fabric client for Minecraft 1.21.11. Sign up for updates and request the modules you want next.">
+<meta name="theme-color" content="#1b1d22">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="index.html"><img src="assets/icon.png" alt="">CAPER</a>
+    <div class="dlinks"><a href="#overview">Overview</a><a href="download.html">Download</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#request">Request a module</a><a class="btn sm" href="#signup">Sign up</a></div>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="menu" id="menu"><a href="#overview">Overview</a><a href="download.html">Download</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#request">Request a module</a><a class="btn" href="#signup">Sign up</a></div>
+  </nav>
+
+<header class="hero">
+    <img src="assets/icon.png" alt="CAPER logo">
+    <h1>CAP<span>ER</span></h1>
+    <p>A clean, free Fabric client for Minecraft 1.21.11. Sign up for updates and tell us which module to build next.</p>
+    <div class="cta"><a class="btn" href="#signup">Sign up</a><a class="btn ghost" href="download.html">Download</a></div>
+    <div class="meta">Fabric · Minecraft 1.21.11 · Java 21 · Free</div>
+  </header>
+  <section id="overview">
+    <h2>Overview</h2>
+    <p class="sub">What you get with CAPER.</p>
+    <div class="grid">
+      <div class="card"><h3>Click GUI</h3><p>Themes, layouts and your own accent color.</p></div>
+      <div class="card"><h3>HUD editor</h3><p>Drag every HUD element where you want it.</p></div>
+      <div class="card"><h3>Profiles</h3><p>Save your setup and share it with others.</p></div>
+      <div class="card"><h3>Cosmetics</h3><p>Pets, emotes and visual effects.</p></div>
+      <div class="card"><h3>Auto updates</h3><p>An update center with a changelog for every release.</p></div>
+      <div class="card"><h3>Mobile ready</h3><p>Works on MojoLauncher and PojavLauncher.</p></div>
+    </div>
+  </section>
+  <section id="pricing">
+    <h2 style="text-align:center">Pricing</h2>
+    <p class="sub" style="text-align:center">Start free. A paid plan is on the way.</p>
+    <div class="plans">
+      <div class="card price">
+        <h3>Free</h3>
+        <div class="big">$0</div>
+        <ul><li>Every module included</li><li>Updates and changelogs</li><li>Profiles and cosmetics</li></ul>
+        <a class="btn" href="download.html" style="display:block">Download</a>
+      </div>
+      <div class="card price">
+        <span class="badge">Coming soon</span>
+        <h3>Pro</h3>
+        <div class="big">Soon</div>
+        <ul><li>Everything in Free</li><li>Priority support</li><li>Early access to new builds</li></ul>
+        <button class="btn" type="button" disabled style="width:100%">Coming soon</button>
+      </div>
+    </div>
+  </section>
+  <section id="faq">
+    <h2>FAQ</h2>
+    <p class="sub">Quick answers.</p>
+    <details><summary>Is CAPER really free?</summary><p>Yes. The free plan has everything today. A paid plan is coming soon.</p></details>
+    <details><summary>Which version does it support?</summary><p>Minecraft 1.21.11 on Fabric, with Java 21.</p></details>
+    <details><summary>How do I install it?</summary><p>Install Fabric Loader and Fabric API, then drop the CAPER jar into your mods folder.</p></details>
+    <details><summary>Can I play on mobile?</summary><p>Yes, on MojoLauncher and PojavLauncher with touch controls.</p></details>
+    <details><summary>Can I ask for a new module?</summary><p>Yes. Use the request form below and describe what you want.</p></details>
+  </section>
+  <section id="signup">
+    <h2>Account &amp; requests</h2>
+    <p class="sub">Sign in to request the modules you want.</p>
+    <div class="forms">
+      <div class="card">
+        <form id="authForm" novalidate>
+          <h3 id="authTitle">Sign up</h3>
+          <label id="unameRow">Minecraft username<input name="username" autocomplete="username" maxlength="16"></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          <label>Password (8+ characters)<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+          <button class="btn" type="submit" id="authBtn">Create account</button>
+          <p class="msg" aria-live="polite"></p>
+          <button class="link" type="button" id="authSwitch">Already have an account? Sign in</button>
+        </form>
+        <div id="authed" hidden><h3>You’re signed in</h3><p id="who" style="margin:0 0 16px"></p><button class="btn ghost" type="button" id="signout">Sign out</button></div>
+      </div>
+      <form class="card" id="request" novalidate>
+        <h3>Request a module</h3>
+        <label>Module name<input name="module" required maxlength="60"></label>
+        <label>Category<select name="category"><option>Combat</option><option>Movement</option><option>World</option><option>Render</option><option>Utility</option><option>Visual</option><option>HUD</option><option>Client</option></select></label>
+        <label>What should it do?<textarea name="details" required maxlength="800"></textarea></label>
+        <button class="btn" type="submit">Send request</button>
+        <p class="msg" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="flinks"><a href="index.html">Home</a><a href="download.html">Download</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#request">Request a module</a></div>
+    CAPER is not affiliated with Mojang or Microsoft. &copy; 2026 CAPER
+  </footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
