@@ -64,7 +64,11 @@
       var btn=$('fbtn');btn.disabled=true;
       var r=await sb.auth.resetPasswordForEmail(em,{redirectTo:new URL('reset.html',location.href).href,captchaToken:token('ts2')});
       fail();
-      say(ff,r.error&&/captcha/i.test(r.error.message||'')?'Verification failed. Try again.':'If an account exists for that email, a reset link is on its way.',!r.error);
+      var em2=r.error&&(r.error.message||'').toLowerCase();
+      if(em2&&em2.indexOf('captcha')>-1)say(ff,'Verification failed. Try again.');
+      else if(em2&&(em2.indexOf('rate')>-1||em2.indexOf('seconds')>-1||r.error.status===429))say(ff,'Too many emails sent. Wait a while and try again.');
+      else if(em2)say(ff,'Could not send the email: '+r.error.message);
+      else say(ff,'If an account exists for that email, a reset link is on its way. Check spam too.',true);
       renew('ts2');btn.disabled=false;
     });
   }
