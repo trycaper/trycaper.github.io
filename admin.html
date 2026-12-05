@@ -3,82 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>CAPER – Requests</title>
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; connect-src https://paeyuoirqqlrvzmsysdn.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>CAPER – Admin</title>
 <link rel="icon" href="assets/icon.png">
-<style>
-:root{--bg:#1b1d22;--panel:#25282f;--line:#343842;--text:#f2f4f7;--muted:#a3abb8;--accent:#19d3c0;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:760px;margin:0 auto;padding:24px 20px 60px}
-h1{font-size:26px;margin:0 0 4px}
-.sub{color:var(--muted);margin:0 0 22px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px}
-label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted);margin-bottom:12px}
-input{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:100%}
-.btn{background:var(--accent);color:#04201d;font:700 15px/1 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:13px 22px;border-radius:12px;border:0;cursor:pointer}
-.btn.ghost{background:var(--panel);color:var(--text);border:1px solid var(--line)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
-.tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.card h3{margin:2px 0 6px;font-size:18px}
-.meta{color:var(--muted);font-size:13px}
-.body{white-space:pre-wrap;word-break:break-word;margin:8px 0 0}
-.err{color:#ff8a8a;font-size:14px;min-height:20px}
-[hidden]{display:none!important}
-</style>
+<link rel="stylesheet" href="admin.css">
 </head>
 <body>
 <div class="wrap">
   <div id="login">
     <h1>Admin</h1>
-    <p class="sub">Sign in to read module requests.</p>
+    <p class="sub">Sign in to manage releases and the site.</p>
     <form class="card" id="lf">
       <label>Email<input name="email" type="email" autocomplete="email" required></label>
       <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
       <button class="btn" type="submit">Sign in</button>
-      <p class="err" id="lerr"></p>
+      <p class="msg err" id="lerr"></p>
     </form>
   </div>
+
+  <div id="denied" hidden>
+    <h1>No access</h1>
+    <p class="sub">This account is not an admin.</p>
+    <button class="btn ghost" id="out2" type="button">Sign out</button>
+  </div>
+
   <div id="app" hidden>
-    <div class="top"><div><h1>Module requests</h1><p class="sub" id="count" style="margin:0"></p></div><div><button class="btn ghost" id="refresh" type="button">Refresh</button> <button class="btn ghost" id="out" type="button">Sign out</button></div></div>
-    <div id="list"></div>
+    <div class="top"><div><h1>Admin</h1><p class="meta" id="who"></p></div><button class="btn ghost" id="out" type="button">Sign out</button></div>
+
+    <div class="card">
+      <h2>Site switches</h2>
+      <div class="row"><div><b>Maintenance</b><small>Download button shows “Under maintenance”. Discord links keep working.</small></div><label class="sw"><input type="checkbox" id="swMaint" aria-label="Maintenance"><span></span></label></div>
+      <div class="row"><div><b>Christmas theme</b><small>Snow, lights and festive colours on the whole site.</small></div><label class="sw"><input type="checkbox" id="swXmas" aria-label="Christmas theme"><span></span></label></div>
+      <p class="msg" id="swMsg" aria-live="polite"></p>
+    </div>
+
+    <form class="card" id="pf">
+      <h2>Publish a new version</h2>
+      <label>Version number<input name="version" placeholder="3.5.0" maxlength="30" required></label>
+      <label>CAPER .jar file (max 50 MB)<input name="file" type="file" accept=".jar" required></label>
+      <label>Changelog (optional) — start lines with “-” for bullets<textarea name="changelog" maxlength="4000" placeholder="- Added new mode&#10;- Fixed crash on startup"></textarea></label>
+      <button class="btn" type="submit" id="pbtn">Upload &amp; publish</button>
+      <p class="msg" id="pmsg" aria-live="polite"></p>
+    </form>
+
+    <div class="card">
+      <h2>Released versions</h2>
+      <div id="list"></div>
+    </div>
   </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
-<script>
-(function(){
-  var sb=(window.CONFIG&&CONFIG.url&&CONFIG.key&&window.supabase)?window.supabase.createClient(CONFIG.url,CONFIG.key):null;
-  var login=document.getElementById('login'),app=document.getElementById('app'),lerr=document.getElementById('lerr');
-  if(!sb){lerr.textContent='Not connected yet. Add your Supabase details in config.js.';}
-  function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n}
-  async function load(){
-    var r=await sb.from('module_requests').select('*').order('created_at',{ascending:false}).limit(200);
-    var list=document.getElementById('list');list.textContent='';
-    if(r.error){list.appendChild(el('p','err','Could not load requests.'));return}
-    document.getElementById('count').textContent=r.data.length+' request'+(r.data.length===1?'':'s');
-    r.data.forEach(function(q){
-      var c=el('div','card');
-      c.appendChild(el('div','tag',q.category));
-      c.appendChild(el('h3','',q.module));
-      c.appendChild(el('div','meta',(q.username||'unknown')+' · '+(q.email||'')+' · '+new Date(q.created_at).toLocaleString()));
-      c.appendChild(el('p','body',q.details));
-      list.appendChild(c);
-    });
-  }
-  function render(s){var u=!!(s&&s.user);login.hidden=u;app.hidden=!u;if(u)load()}
-  if(sb){
-    sb.auth.getSession().then(function(r){render(r.data.session)});
-    sb.auth.onAuthStateChange(function(_e,s){render(s)});
-    document.getElementById('lf').addEventListener('submit',async function(e){
-      e.preventDefault();lerr.textContent='';
-      var r=await sb.auth.signInWithPassword({email:this.elements.email.value.trim(),password:this.elements.password.value});
-      if(r.error)lerr.textContent='Wrong email or password.';
-    });
-    document.getElementById('out').onclick=function(){sb.auth.signOut()};
-    document.getElementById('refresh').onclick=load;
-  }
-})();
-</script>
+<script src="admin.js"></script>
 </body>
 </html>

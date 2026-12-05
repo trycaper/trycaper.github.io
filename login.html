@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Login – CAPER</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://paeyuoirqqlrvzmsysdn.supabase.co; connect-src https://paeyuoirqqlrvzmsysdn.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="theme.js"></script>
+<link rel="icon" href="assets/03_reindeer.png">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body data-kind="login">
+<main class="authwrap">
+  <div class="card authcard rv in">
+    <a class="back" href="index.html" aria-label="Back to home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <a class="brand authbrand" href="index.html"><img src="assets/03_reindeer.png" alt="">CAPER</a>
+    <form id="af" novalidate>
+      <h1>Login to continue...</h1>
+      <label>Username or Email<input name="identifier" autocomplete="username" maxlength="254" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="link" type="button" id="toForgot">Forgot password?</button>
+      <div class="ts" id="ts"></div>
+      <button class="btn" type="submit" id="abtn">Login</button>
+      <p class="msg" aria-live="polite"></p>
+      <p class="alt">New to Caper? <a href="signup.html">Create an account</a></p>
+    </form>
+    <form id="ff" hidden novalidate>
+      <h1>Reset password</h1>
+      <p class="sub" style="margin:0 0 4px">Enter your email and we'll send you a reset link.</p>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <div class="ts" id="ts2"></div>
+      <button class="btn" type="submit" id="fbtn">Send reset link</button>
+      <p class="msg" aria-live="polite"></p>
+      <p class="alt"><button class="link" type="button" id="toLogin">Back to login</button></p>
+    </form>
+  </div>
+</main>
+<script src="guard.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

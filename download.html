@@ -6,15 +6,12 @@
 <title>Download – CAPER</title>
 <meta name="description" content="Requirements and install steps for CAPER.">
 <meta name="theme-color" content="#1b1d22">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://paeyuoirqqlrvzmsysdn.supabase.co; font-src 'self'; connect-src https://paeyuoirqqlrvzmsysdn.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="theme.js"></script>
 <link rel="icon" href="assets/03_reindeer.png">
 <link rel="apple-touch-icon" href="assets/03_reindeer.png">
-<link rel="stylesheet" href="style.css?v=2">
-<style>
-.dc{display:inline-flex;align-items:center;gap:8px}
-.dc svg{flex:none}
-.btn.dc:hover,.dlinks .dc:hover,.flinks .dc:hover{color:#5865F2}
-a,img{-webkit-touch-callout:none;-webkit-user-drag:none}
-</style>
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -23,16 +20,16 @@ a,img{-webkit-touch-callout:none;-webkit-user-drag:none}
 <div class="wrap">
   <nav>
     <a class="brand" href="index.html"><img src="assets/03_reindeer.png" alt="">CAPER</a>
-    <div class="dlinks"><a href="index.html#overview">Overview</a><a href="download.html" aria-current="page">Download</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a><a href="index.html#request">Request a module</a><a class="dc" href="https://discord.gg/puVEebpRwe" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-discord"/></svg>Discord</a><a class="btn sm" href="index.html#signup">Sign up</a></div>
+    <div class="dlinks"><a href="index.html#overview">Overview</a><a href="download.html" aria-current="page">Download</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a><a class="dc" href="https://discord.gg/puVEebpRwe" target="_blank" rel="noopener noreferrer"><svg width="18" height="18"><use href="#i-discord"/></svg>Discord</a><a class="btn sm navauth" href="login.html">Sign in</a></div>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    <div class="menu" id="menu"><a href="index.html#overview">Overview</a><a href="download.html" aria-current="page">Download</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a><a href="index.html#request">Request a module</a><a class="dc" href="https://discord.gg/puVEebpRwe" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-discord"/></svg>Discord</a><a class="btn" href="index.html#signup">Sign up</a></div>
+    <div class="menu" id="menu"><a href="index.html#overview">Overview</a><a href="download.html" aria-current="page">Download</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a><a class="dc" href="https://discord.gg/puVEebpRwe" target="_blank" rel="noopener noreferrer"><svg width="18" height="18"><use href="#i-discord"/></svg>Discord</a><a class="btn navauth" href="login.html">Sign in</a></div>
   </nav>
 
 <section class="page">
     <h1>Download</h1>
     <p class="sub">Check the requirements, then follow the steps.</p>
     <div class="forms">
-      <div class="card">
+      <div class="card rv">
         <h3>Requirements</h3>
         <ul class="req">
           <li>Minecraft <span>Java Edition 1.21.11</span></li>
@@ -42,7 +39,7 @@ a,img{-webkit-touch-callout:none;-webkit-user-drag:none}
           <li>Mobile <span>MojoLauncher or PojavLauncher</span></li>
         </ul>
       </div>
-      <div class="card">
+      <div class="card rv">
         <h3>Install</h3>
         <ol class="steps">
           <li><b>Install Fabric Loader</b> for Minecraft 1.21.11.</li>
@@ -52,32 +49,27 @@ a,img{-webkit-touch-callout:none;-webkit-user-drag:none}
         </ol>
       </div>
     </div>
-    <p style="margin:18px 0 0;display:flex;flex-wrap:wrap;gap:12px"><!-- Set href below to your jar or GitHub release link --><a class="btn" href="downloads/caper-3.4.0.jar" id="dlBtn">Download CAPER</a><a class="btn ghost dc" href="https://discord.gg/puVEebpRwe" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-discord"/></svg>Join Discord</a></p>
-    <p class="sub" style="margin:14px 0 0;font-size:14px">Need help installing? Ask in our <a href="https://discord.gg/puVEebpRwe" target="_blank" rel="noopener">Discord server</a>.</p>
+    <div class="card rv" id="release" style="margin-top:14px">
+      <span class="badge">Latest release</span>
+      <h3 id="relVer">Loading…</h3>
+      <p class="rdate" id="relDate"></p>
+      <div class="log" id="relLog"></div>
+    </div>
+    <div id="histWrap" hidden style="margin-top:14px"><h3 style="margin:0 0 10px">Older versions</h3><div id="relHist"></div></div>
+    <p id="maintNote" class="notice" hidden>🛠 Downloads are paused for maintenance. Join our Discord for updates.</p>
+    <p class="actions"><a class="btn" href="#" id="dlBtn" role="button">Download CAPER</a><a class="btn ghost dc" href="https://discord.gg/puVEebpRwe" target="_blank" rel="noopener noreferrer"><svg width="18" height="18"><use href="#i-discord"/></svg>Join Discord</a></p>
+    <p class="sub" style="margin:14px 0 0;font-size:14px">Need help installing? Ask in our <a href="https://discord.gg/puVEebpRwe" target="_blank" rel="noopener noreferrer">Discord server</a>.</p>
   </section>
 
   <footer>
-    <div class="flinks"><a href="index.html">Home</a><a href="download.html">Download</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a><a href="index.html#request">Request a module</a><a class="dc" href="https://discord.gg/puVEebpRwe" target="_blank" rel="noopener"><svg width="16" height="16"><use href="#i-discord"/></svg>Discord</a></div>
+    <div class="flinks"><a href="index.html">Home</a><a href="download.html">Download</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a><a class="dc" href="https://discord.gg/puVEebpRwe" target="_blank" rel="noopener noreferrer"><svg width="16" height="16"><use href="#i-discord"/></svg>Discord</a></div>
     We are not affiliated with Microsoft or Mojang AB in any way &copy; 2026 Kermit. All rights reserved.
   </footer>
 </div>
 
-<script>
-/* Deterrent: blocks right-click menu, link dragging and common inspect/view-source shortcuts. */
-(function(){
-  function inField(t){return t&&t.closest&&t.closest('input,textarea,select');}
-  document.addEventListener('contextmenu',function(e){if(!inField(e.target))e.preventDefault();});
-  document.addEventListener('dragstart',function(e){e.preventDefault();});
-  document.addEventListener('keydown',function(e){
-    var k=(e.key||'').toLowerCase();
-    var devtools=e.key==='F12'
-      ||(e.ctrlKey&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))
-      ||(e.ctrlKey&&(k==='u'||k==='s'))
-      ||(e.metaKey&&e.altKey&&(k==='i'||k==='j'||k==='u'));
-    if(devtools)e.preventDefault();
-  });
-})();
-</script>
+<script src="guard.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
