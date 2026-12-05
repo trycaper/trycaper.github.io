@@ -184,3 +184,7 @@ nav{z-index:200}
 /* fix: a transform animation on <nav> made the fixed mobile menu clip to the 72px bar */
 @keyframes navin{from{opacity:0}to{opacity:1}}
 nav{animation:navin .6s both}
+
+/* profile picture: same box as the menu icon, centred with it */
+.avatar{width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:none;border:0}
+.avatar img{width:34px;height:34px;border-radius:50%;object-fit:cover}
