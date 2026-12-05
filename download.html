@@ -20,9 +20,16 @@
 <div class="wrap">
   <nav>
     <a class="brand" href="index.html"><img src="assets/03_reindeer.png" alt="">CAPER</a>
-    <div class="dlinks"><a href="index.html#overview">Overview</a><a href="download.html" aria-current="page">Download</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a><a class="dc" href="https://discord.gg/puVEebpRwe" target="_blank" rel="noopener noreferrer"><svg width="18" height="18"><use href="#i-discord"/></svg>Discord</a><a class="btn sm navauth" href="login.html">Sign in</a></div>
-    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    <div class="menu" id="menu"><a href="index.html#overview">Overview</a><a href="download.html" aria-current="page">Download</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a><a class="dc" href="https://discord.gg/puVEebpRwe" target="_blank" rel="noopener noreferrer"><svg width="18" height="18"><use href="#i-discord"/></svg>Discord</a><a class="btn navauth" href="login.html">Sign in</a></div>
+    <div class="dlinks"><a href="index.html#overview">Overview</a><a href="download.html" aria-current="page">Download</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a><a class="dc" href="https://discord.gg/puVEebpRwe" target="_blank" rel="noopener noreferrer"><svg width="18" height="18"><use href="#i-discord"/></svg>Discord</a></div>
+    <div class="navr">
+      <a class="btn sm navauth" href="login.html">Sign in</a>
+      <div class="acct" id="acct" hidden>
+        <button class="avatar" id="avBtn" type="button" aria-label="Account" aria-expanded="false"><img src="assets/avatar.svg" alt=""></button>
+        <div class="amenu" id="aMenu" hidden><div class="aname" id="aName"></div><button type="button" id="aOut">Sign out</button></div>
+      </div>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+    <div class="menu" id="menu"><a href="index.html#overview">Overview</a><a href="download.html" aria-current="page">Download</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a><a class="dc" href="https://discord.gg/puVEebpRwe" target="_blank" rel="noopener noreferrer"><svg width="18" height="18"><use href="#i-discord"/></svg>Discord</a></div>
   </nav>
 
 <section class="page">
@@ -56,7 +63,7 @@
       <div class="log" id="relLog"></div>
     </div>
     <div id="histWrap" hidden style="margin-top:14px"><h3 style="margin:0 0 10px">Older versions</h3><div id="relHist"></div></div>
-    <p id="maintNote" class="notice" hidden>🛠 Downloads are paused for maintenance. Join our Discord for updates.</p>
+    <p id="maintNote" class="notice" hidden>Downloads are paused for maintenance. Join our Discord for updates.</p>
     <p class="actions"><a class="btn" href="#" id="dlBtn" role="button">Download CAPER</a><a class="btn ghost dc" href="https://discord.gg/puVEebpRwe" target="_blank" rel="noopener noreferrer"><svg width="18" height="18"><use href="#i-discord"/></svg>Join Discord</a></p>
     <p class="sub" style="margin:14px 0 0;font-size:14px">Need help installing? Ask in our <a href="https://discord.gg/puVEebpRwe" target="_blank" rel="noopener noreferrer">Discord server</a>.</p>
   </section>

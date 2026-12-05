@@ -52,7 +52,7 @@
           var m=(s.error.message||'').toLowerCase();
           throw new Error(m.indexOf('confirm')>-1?'Please confirm your email first.':m.indexOf('captcha')>-1?'Verification failed. Try again.':bad);
         }
-        location.href='index.html';return;
+        var nx=new URLSearchParams(location.search).get('next');location.href=nx==='download.html'?nx:'index.html';return;
       }catch(err){fail();say(af,err.message)}
       renew('ts');btn.disabled=false;
     });

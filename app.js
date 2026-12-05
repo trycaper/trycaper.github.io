@@ -26,7 +26,7 @@
     if(s||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     s=el('div');s.id='snow';s.setAttribute('aria-hidden','true');
     for(var i=0;i<42;i++){
-      var f=el('i','',i%3?'❄':'•');
+      var f=el('i');
       f.style.cssText='left:'+(Math.random()*100)+'%;font-size:'+(8+Math.random()*14)+'px;animation-duration:'+(7+Math.random()*10)+'s,'+(2+Math.random()*3)+'s;animation-delay:-'+(Math.random()*14)+'s,-'+(Math.random()*4)+'s;opacity:'+(.35+Math.random()*.6);
       s.appendChild(f);
     }
@@ -47,21 +47,19 @@
   }
   xmas(root.classList.contains('xmas'));
 
-  /* ---------- maintenance (download button only; Discord stays open) ---------- */
-  var maint=false;
-  function applyMaint(){
+  /* ---------- download button state ---------- */
+  var maint=false,user=null,hasRel=true;
+  function applyDl(){
     var d=document.getElementById('dlBtn');if(!d)return;
-    var n=document.getElementById('maintNote');
-    d.classList.toggle('off',maint);
-    d.setAttribute('aria-disabled',maint?'true':'false');
-    if(maint)d.textContent='Under maintenance';
-    else if(d.dataset.label)d.textContent=d.dataset.label;
-    if(n)n.hidden=!maint;
+    var n=document.getElementById('maintNote'),off=maint||!hasRel;
+    d.classList.toggle('off',off);
+    d.setAttribute('aria-disabled',off?'true':'false');
+    d.textContent=maint?'Under maintenance':!hasRel?'No release yet':!user?'Sign in to download':(d.dataset.label||'Download CAPER');
+    if(n){n.hidden=!maint;n.textContent='Downloads are paused for maintenance. Join our Discord for updates.'}
   }
 
   /* ---------- site settings + latest release ---------- */
   var latest=null;
-  function fileUrl(v){return sb.storage.from('releases').getPublicUrl(v.file_path,{download:v.file_name}).data.publicUrl}
   function fmtDate(s){return new Date(s).toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})}
   function fmtSize(n){return n?(n/1048576).toFixed(1)+' MB':''}
   function log(box,text){
@@ -79,13 +77,13 @@
     var s=await sb.from('site_settings').select('key,value');
     if(!s.error&&s.data){
       s.data.forEach(function(r){if(r.key==='christmas')xmas(r.value);if(r.key==='maintenance')maint=!!r.value});
-      applyMaint();
+      applyDl();
     }
     var hv=document.getElementById('heroVer'),rel=document.getElementById('release');
     if(!hv&&!rel)return;
     var v=await sb.from('versions').select('*').order('created_at',{ascending:false}).limit(10);
     if(v.error||!v.data||!v.data.length){
-      if(rel){document.getElementById('relVer').textContent='No release yet';var d0=document.getElementById('dlBtn');d0.classList.add('off');d0.setAttribute('aria-disabled','true')}
+      if(rel){document.getElementById('relVer').textContent='No release yet';hasRel=false;applyDl()}
       return;
     }
     latest=v.data[0];
@@ -95,7 +93,7 @@
       document.getElementById('relDate').textContent='Released '+fmtDate(latest.created_at)+(latest.file_size?' · '+fmtSize(latest.file_size):'');
       log(document.getElementById('relLog'),latest.changelog);
       var d=document.getElementById('dlBtn');d.dataset.label='Download CAPER v'+latest.version;
-      if(!maint)d.textContent=d.dataset.label;
+      applyDl();
       var h=document.getElementById('relHist');h.textContent='';
       v.data.slice(1).forEach(function(r){
         var dt=el('details'),sm=el('summary','','v'+r.version+' · '+fmtDate(r.created_at)),bd=el('div','log');
@@ -107,19 +105,31 @@
   var dl=document.getElementById('dlBtn');
   if(dl)dl.addEventListener('click',async function(e){
     e.preventDefault();
-    if(!sb||maint||dl.classList.contains('off'))return;
+    if(!sb||dl.classList.contains('off'))return;
+    if(!user){location.href='login.html?next=download.html';return}
     var v=await sb.from('versions').select('*').order('created_at',{ascending:false}).limit(1);
-    var r=(v.data&&v.data[0])||latest;
-    if(r)window.location.href=fileUrl(r);
+    var r=(v.data&&v.data[0])||latest;if(!r)return;
+    var u=await sb.storage.from('releases').createSignedUrl(r.file_path,60,{download:r.file_name});
+    if(u.error||!u.data){var n=document.getElementById('maintNote');n.hidden=false;n.textContent='Download is unavailable right now. Please try again later.';return}
+    window.location.href=u.data.signedUrl;
   });
   loadSite();
 
-  /* ---------- nav: show Sign out when logged in ---------- */
-  if(sb)sb.auth.getSession().then(function(r){
-    if(!r.data.session)return;
-    document.querySelectorAll('.navauth').forEach(function(x){
-      x.textContent='Sign out';x.href='#';
-      x.onclick=function(e){e.preventDefault();sb.auth.signOut().then(function(){location.reload()})};
-    });
-  });
+  /* ---------- nav: Sign in button -> default profile picture when signed in ---------- */
+  var acct=document.getElementById('acct'),av=document.getElementById('avBtn'),am=document.getElementById('aMenu');
+  function setUser(s){
+    user=(s&&s.user)||null;
+    document.querySelectorAll('.navauth').forEach(function(x){x.hidden=!!user});
+    if(acct){acct.hidden=!user;if(user)document.getElementById('aName').textContent=(user.user_metadata&&user.user_metadata.username)||user.email}
+    applyDl();
+  }
+  if(av){
+    av.onclick=function(e){e.stopPropagation();var o=am.hidden;am.hidden=!o;av.setAttribute('aria-expanded',o)};
+    document.addEventListener('click',function(){am.hidden=true;av.setAttribute('aria-expanded','false')});
+    document.getElementById('aOut').onclick=function(){sb&&sb.auth.signOut().then(function(){location.reload()})};
+  }
+  if(sb){
+    sb.auth.getSession().then(function(r){setUser(r.data.session)});
+    sb.auth.onAuthStateChange(function(_e,s){setUser(s)});
+  }
 })();
