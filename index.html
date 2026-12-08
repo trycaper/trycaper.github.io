@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="build" content="20261208052733">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CAPER – Fabric client for Minecraft 1.21.11</title>
 <meta name="description" content="Caper Client is a Minecraft client built for the latest versions. It focuses on modern combat and PvP, including spears, maces, and other niche modes. Built by Kermit.">
@@ -19,12 +20,12 @@
 }
 </script>
 <meta name="theme-color" content="#1b1d22">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://paeyuoirqqlrvzmsysdn.supabase.co; font-src 'self'; connect-src https://paeyuoirqqlrvzmsysdn.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://paeyuoirqqlrvzmsysdn.supabase.co; font-src 'self'; connect-src 'self' https://paeyuoirqqlrvzmsysdn.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script src="theme.js?v=6"></script>
-<link rel="icon" href="assets/icon.png">
-<link rel="apple-touch-icon" href="assets/icon.png">
-<link rel="stylesheet" href="style.css?v=6">
+<script src="theme.js?v=20261208052733"></script>
+<link rel="icon" href="assets/icon.png?v=20261208052733">
+<link rel="apple-touch-icon" href="assets/icon.png?v=20261208052733">
+<link rel="stylesheet" href="style.css?v=20261208052733">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -32,12 +33,12 @@
 </svg>
 <div class="wrap">
   <nav>
-    <a class="brand" href="index.html"><img src="assets/icon.png" alt="">CAPER</a>
+    <a class="brand" href="index.html"><img src="assets/icon.png?v=20261208052733" alt="">CAPER</a>
     <div class="dlinks"><a href="#overview">Overview</a><a href="download.html">Download</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="dc" href="https://discord.gg/puVEebpRwe" target="_blank" rel="noopener noreferrer"><svg width="18" height="18"><use href="#i-discord"/></svg>Discord</a></div>
     <div class="navr">
       <a class="btn sm navauth" href="login.html">Sign in</a>
       <div class="acct" id="acct" hidden>
-        <button class="avatar" id="avBtn" type="button" aria-label="Account" aria-expanded="false"><img src="assets/avatar.png" alt=""></button>
+        <button class="avatar" id="avBtn" type="button" aria-label="Account" aria-expanded="false"><img src="assets/avatar.png?v=20261208052733" alt=""></button>
         <div class="amenu" id="aMenu" hidden><div class="aname" id="aName"></div><button type="button" id="aOut">Sign out</button></div>
       </div>
       <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -46,53 +47,46 @@
   </nav>
 
 <header class="hero">
-    <img src="assets/icon.png" alt="CAPER logo">
     <h1>CAP<span>ER</span></h1>
-    <p>Built to Play Your Way</p>
+    <p>Fabric client for Minecraft 1.21.11, built for modern PvP.</p>
     <div class="cta">
-      <a class="btn ghost" href="download.html">Download</a>
+      <a class="btn" href="download.html">Download</a>
       <a class="btn ghost dc" href="https://discord.gg/puVEebpRwe" target="_blank" rel="noopener noreferrer"><svg width="18" height="18"><use href="#i-discord"/></svg>Join Discord</a>
     </div>
     <div class="meta">Fabric · Minecraft 1.21.11 · Java 21 · Free · <span id="heroVer" class="ver">latest</span></div>
     <div class="xm-msg">Merry Christmas from CAPER</div>
+    <img class="shot hero-shot" src="assets/shots/hero.webp?v=20261208052733" width="1200" height="675" alt="Caper click GUI showing the Combat modules">
   </header>
   <section id="overview">
-    <h2 class="rv">Overview</h2>
-    <p class="sub">What you get with CAPER.</p>
-    <div class="grid">
-      <div class="card rv"><h3>Strong Bypasses</h3><p>Powerful bypasses designed for smoother, uninterrupted gameplay.</p></div>
-      <div class="card rv"><h3>StreamProof</h3><p>Screenshare With Confidence, They Cant see It.</p></div>
-      <div class="card rv"><h3>Profiles</h3><p>Save your setup and share it with others.</p></div>
-      <div class="card rv"><h3>Cosmetics</h3><p>Pets, emotes and visual effects.</p></div>
-      <div class="card rv"><h3>Auto updates</h3><p>An update center with a changelog for every release.</p></div>
-      <div class="card rv"><h3>Mobile ready</h3><p>Works on MojoLauncher and PojavLauncher.</p></div>
+    <div class="hl">
+      <div><h3>Ghost modules</h3><p>Built to stay undetected on major servers.</p></div>
+      <div><h3>StreamProof</h3><p>Screenshare with confidence, they can't see it.</p></div>
+      <div><h3>Free</h3><p>Every module included, no key needed.</p></div>
     </div>
+    <div class="row rv"><div class="txt"><h3>Every module, fully tunable</h3><p>Combat, movement, visual, world, utility and HUD modules, each with its own sliders, min and max ranges and keybinds. Reset any module in one click.</p></div><img class="shot" src="assets/shots/modules.webp?v=20261208052733" width="880" height="670" alt="Knockback Delay module with sliders and keybind" loading="lazy"></div>
+    <div class="row flip rv"><div class="txt"><h3>Share your setup</h3><p>Save your whole config as a profile and share it with a code. Browse public profiles on Caper Cloud, sorted by rating or downloads and filtered by Mace, Cart, Sword, CPvP and UHC.</p></div><img class="shot" src="assets/shots/profiles.webp?v=20261208052733" width="760" height="670" alt="Public Profiles browser" loading="lazy"></div>
+    <div class="row rv"><div class="txt"><h3>Make it yours</h3><p>Pick the Dock layout or the compact GUI, choose a theme and set the accent color and opacity.</p></div><img class="shot" src="assets/shots/customize.webp?v=20261208052733" width="880" height="670" alt="Click GUI theme and accent color settings" loading="lazy"></div>
+    <div class="row flip rv"><div class="txt"><h3>Updates built in</h3><p>Check for updates, read the changelog and browse version history without leaving the game.</p></div><img class="shot" src="assets/shots/updates.webp?v=20261208052733" width="1000" height="674" alt="Update center" loading="lazy"></div>
+    <div class="row rv"><div class="txt"><h3>Works on mobile</h3><p>Runs on MojoLauncher and PojavLauncher with touch controls.</p></div><img class="shot" src="assets/shots/mobile.webp?v=20261208052733" width="1600" height="720" alt="Caper running on a phone with touch controls" loading="lazy"></div>
   </section>
   <section id="pricing">
     <h2 style="text-align:center">Pricing</h2>
-    <p class="sub" style="text-align:center">Start free. A paid plan is on the way.</p>
-    <div class="plans">
+    <p class="sub" style="text-align:center">Free for now. A paid plan may come later.</p>
+    <div class="plans single">
       <div class="card price rv">
         <h3>Free</h3>
         <div class="big">$0</div>
-        <ul><li>Every module included</li><li>Updates and changelogs</li><li>Profiles and cosmetics</li></ul>
+        <ul><li>Every module included</li><li>Updates and changelogs</li><li>Profiles</li></ul>
         <a class="btn" href="download.html" style="display:block">Download</a>
-      </div>
-      <div class="card price rv">
-        <span class="badge">Coming soon</span>
-        <h3>Pro</h3>
-        <div class="big">Soon</div>
-        <ul><li>Everything in Free</li><li>Priority support</li><li>Early access to new builds</li></ul>
-        <button class="btn" type="button" disabled style="width:100%">Coming soon</button>
       </div>
     </div>
   </section>
   <section id="faq">
     <h2>FAQ</h2>
-    <p class="sub">Quick answers.</p>
-    <details class="rv"><summary>What Is Caper Client?</summary><p>Caper Client is a Minecraft client built for the latest versions. It focuses on modern combat and PvP, including spears, maces, and other niche modes. Built by Kermit.</p></details>
-    <details class="rv"><summary>Which version does it support?</summary><p>Caper Client currently only supports for Minecraft 1.21.11 We aim to fastly support for never versions.</p></details>
-    <details class="rv"><summary>Is It Undetectable?</summary><p>Caper Client focuses on "Ghost" modules, prioritizing undetectability on major servers while providing a competitive edge. We target popular anti-cheats to ensure our users can use the client with confidence.</p></details>
+    <p class="sub">Common questions.</p>
+        <details class="rv"><summary>What is Caper?</summary><p>Caper is a Fabric client for Minecraft, built for modern combat and PvP, including spears, maces and other niche modes. Built by Kermit.</p></details>
+    <details class="rv"><summary>Which version does it support?</summary><p>Caper currently supports Minecraft 1.21.11 only. We plan to add newer versions soon.</p></details>
+    <details class="rv"><summary>Is it undetectable?</summary><p>Caper Client focuses on "Ghost" modules, prioritizing undetectability on major servers while providing a competitive edge. We target popular anti-cheats to ensure our users can use the client with confidence.</p></details>
     <details class="rv"><summary>Can I play on mobile?</summary><p>Yes, on MojoLauncher and PojavLauncher with touch controls.</p></details>
     <details class="rv"><summary>Where can I get support?</summary><p>Join our <a href="https://discord.gg/puVEebpRwe" target="_blank" rel="noopener noreferrer">Discord server</a> for help, updates and to chat with the community.</p></details>
   </section>
@@ -103,9 +97,9 @@
   </footer>
 </div>
 
-<script src="guard.js?v=6"></script>
+<script src="guard.js?v=20261208052733"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="config.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="config.js?v=20261208052733"></script>
+<script src="app.js?v=20261208052733"></script>
 </body>
 </html>
