@@ -2,18 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261210114020">
+<meta name="build" content="20261208054652">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download – CAPER</title>
 <meta name="description" content="Requirements and install steps for CAPER.">
 <meta name="theme-color" content="#1b1d22">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://paeyuoirqqlrvzmsysdn.supabase.co; font-src 'self'; connect-src 'self' https://paeyuoirqqlrvzmsysdn.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script src="theme.js?v=20261210114020"></script>
-<link rel="icon" href="assets/icon.png?v=20261210114020">
-<link rel="apple-touch-icon" href="assets/icon.png?v=20261210114020">
+<script src="theme.js?v=20261208054652"></script>
+<link rel="icon" href="assets/icon.png?v=20261208054652">
+<link rel="apple-touch-icon" href="assets/icon.png?v=20261208054652">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Fira+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261210114020">
+<link rel="stylesheet" href="style.css?v=20261210b">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -21,12 +21,12 @@
 </svg>
 <div class="wrap">
   <nav>
-    <a class="brand" href="index.html"><img src="assets/icon.png?v=20261210114020" alt="">CAPER</a>
+    <a class="brand" href="index.html"><img src="assets/icon.png?v=20261208054652" alt="">CAPER</a>
     <div class="dlinks"><a href="index.html#overview">Overview</a><a href="download.html" aria-current="page">Download</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a><a class="dc" href="https://discord.gg/puVEebpRwe" target="_blank" rel="noopener noreferrer"><svg width="18" height="18"><use href="#i-discord"/></svg>Discord</a></div>
     <div class="navr">
       <a class="btn sm navauth" href="login.html">Sign in</a>
       <div class="acct" id="acct" hidden>
-        <button class="avatar" id="avBtn" type="button" aria-label="Account" aria-expanded="false"><img src="assets/avatar.png?v=20261210114020" alt=""></button>
+        <button class="avatar" id="avBtn" type="button" aria-label="Account" aria-expanded="false"><img src="assets/avatar.png?v=20261208054652" alt=""></button>
         <div class="amenu" id="aMenu" hidden><div class="aname" id="aName"></div><button type="button" id="aOut">Sign out</button></div>
       </div>
       <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -35,11 +35,10 @@
   </nav>
 
 <section class="page">
-    <h1>Down<span class="ol">load</span></h1>
-    <p class="sub">Check the requirements, then follow the steps.</p>
-    <div class="forms">
-      <div class="card rv">
-        <h3>Requirements</h3>
+    <div class="dlgrid">
+      <div>
+        <h1>Down<span class="ol">load</span></h1>
+        <p class="sub">Check the requirements, then follow the steps below.</p>
         <ul class="req">
           <li>Minecraft <span>Java Edition 1.21.11</span></li>
           <li>Java <span>21 or newer</span></li>
@@ -47,26 +46,23 @@
           <li>Fabric API <span>the build for 1.21.11</span></li>
         </ul>
       </div>
-      <div class="card rv">
-        <h3>Install</h3>
-        <ol class="steps">
+      <div class="card rv" id="release">
+        <span class="badge">Latest release</span>
+        <h3 id="relVer"><span class="ldr" role="status" aria-label="Loading"><i style="--n:0;--o:0.1"></i><i style="--n:1;--o:0.17"></i><i style="--n:2;--o:0.25"></i><i style="--n:3;--o:0.32"></i><i style="--n:4;--o:0.4"></i><i style="--n:5;--o:0.47"></i><i style="--n:6;--o:0.55"></i><i style="--n:7;--o:0.62"></i><i style="--n:8;--o:0.7"></i><i style="--n:9;--o:0.77"></i><i style="--n:10;--o:0.85"></i><i style="--n:11;--o:0.92"></i><i style="--n:12;--o:1.0"></i></span></h3>
+        <p class="rdate" id="relDate"></p>
+        <p id="maintNote" class="notice" hidden>Downloads are paused for maintenance. Join our Discord for updates.</p>
+        <p class="actions"><a class="btn" href="#" id="dlBtn" role="button">Download CAPER</a><a class="btn ghost dc" href="https://discord.gg/puVEebpRwe" target="_blank" rel="noopener noreferrer"><svg width="18" height="18"><use href="#i-discord"/></svg>Join Discord</a></p>
+        <div class="log" id="relLog"></div>
+      </div>
+    </div>
+    <ol class="steps4">
           <li><b>Install Fabric Loader</b> for Minecraft 1.21.11.</li>
           <li>Put the <b>Fabric API</b> jar in your <code>mods</code> folder.</li>
           <li>Put the <b>CAPER</b> jar in the same folder.</li>
           <li>Launch the Fabric profile and press <b>Right Shift</b> to open the menu.</li>
         </ol>
-      </div>
-    </div>
-    <div class="card rv" id="release" style="margin-top:14px">
-      <span class="badge">Latest release</span>
-      <h3 id="relVer"><span class="ldr" role="status" aria-label="Loading"><i style="--n:0;--o:0.1"></i><i style="--n:1;--o:0.17"></i><i style="--n:2;--o:0.25"></i><i style="--n:3;--o:0.32"></i><i style="--n:4;--o:0.4"></i><i style="--n:5;--o:0.47"></i><i style="--n:6;--o:0.55"></i><i style="--n:7;--o:0.62"></i><i style="--n:8;--o:0.7"></i><i style="--n:9;--o:0.77"></i><i style="--n:10;--o:0.85"></i><i style="--n:11;--o:0.92"></i><i style="--n:12;--o:1.0"></i></span></h3>
-      <p class="rdate" id="relDate"></p>
-      <div class="log" id="relLog"></div>
-    </div>
     <div id="histWrap" hidden style="margin-top:14px"><h3 style="margin:0 0 10px">Older versions</h3><div id="relHist"></div></div>
-    <p id="maintNote" class="notice" hidden>Downloads are paused for maintenance. Join our Discord for updates.</p>
-    <p class="actions"><a class="btn" href="#" id="dlBtn" role="button">Download CAPER</a><a class="btn ghost dc" href="https://discord.gg/puVEebpRwe" target="_blank" rel="noopener noreferrer"><svg width="18" height="18"><use href="#i-discord"/></svg>Join Discord</a></p>
-    <p class="sub" style="margin:14px 0 0;font-size:14px">Need help installing? Ask in our <a href="https://discord.gg/puVEebpRwe" target="_blank" rel="noopener noreferrer">Discord server</a>.</p>
+    <p class="sub" style="margin:0 0 48px;font-size:15px">Need help installing? Ask in our <a href="https://discord.gg/puVEebpRwe" target="_blank" rel="noopener noreferrer">Discord server</a>.</p>
   </section>
 
   <footer>
@@ -75,9 +71,9 @@
   </footer>
 </div>
 
-<script src="guard.js?v=20261210114020"></script>
+<script src="guard.js?v=20261208054652"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="config.js?v=20261210114020"></script>
-<script src="app.js?v=20261210114020"></script>
+<script src="config.js?v=20261208054652"></script>
+<script src="app.js?v=20261208054652"></script>
 </body>
 </html>
