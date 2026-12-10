@@ -187,7 +187,7 @@ nav{animation:navin .6s both}
 .avatar img{width:34px;height:34px;border-radius:50%;object-fit:cover}
 
 /* ---------- screenshots ---------- */
-.shot{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.shot{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .hero-shot{margin:48px auto 0;max-width:900px}
 .hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;padding:28px 0 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:24px}
 .hl h3{margin:0 0 4px;font-size:16px}.hl p{margin:0;color:var(--muted);font-size:15px}
@@ -200,8 +200,8 @@ html:not(.xmas) .btn:not(.ghost):not(.off):not(:disabled):hover{background:#e4e6
 
 /* ---------- loader: slanted blocks, brighter to the right ---------- */
 .ldr{display:inline-flex;gap:6px;vertical-align:middle}
-.ldr i{display:block;width:12px;height:18px;background:#fff;transform:skewX(-20deg);opacity:var(--o,.15);animation:ldr 1.2s ease-in-out infinite;animation-delay:calc(var(--n)*.07s)}
+.ldr i{display:block;width:14px;height:14px;background:#fff;opacity:var(--o,.15);animation:ldr 1.2s ease-in-out infinite;animation-delay:calc(var(--n)*.07s)}
 @keyframes ldr{0%,100%{opacity:var(--o,.15)}45%{opacity:1}}
 #splash{position:fixed;inset:0;z-index:300;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .35s ease}
 #splash.out{opacity:0;pointer-events:none}
-#splash .ldr i{width:16px;height:24px}
+#splash .ldr i{width:20px;height:20px}
