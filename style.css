@@ -205,3 +205,66 @@ html:not(.xmas) .btn:not(.ghost):not(.off):not(:disabled):hover{background:#e4e6
 #splash{position:fixed;inset:0;z-index:300;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .35s ease}
 #splash.out{opacity:0;pointer-events:none}
 #splash .ldr i{width:20px;height:20px}
+
+/* ===== Charcoal redesign ===== */
+/* --hl is the highlight colour: #9CC8F2 frost, or #F2B544 amber */
+:root{--bg:#2B2D31;--panel:#33363B;--line:#45484E;--text:#FFFFFF;--muted:#B4B8BF;--accent:#FFFFFF;--hl:#9CC8F2}
+body{font-family:"Fira Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px}
+.wrap{max-width:1200px}
+.btn{font-family:inherit;border-radius:8px;color:#2B2D31}
+.btn.ghost{background:none;border:1.5px solid #fff}
+.brand{font:400 26px/1 Anton,Impact,sans-serif;letter-spacing:.02em}
+.dlinks a:not(.btn)::after{background:var(--hl)}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:0}
+.ol{color:transparent;-webkit-text-stroke:2px var(--hl)}
+/* hero */
+.hero{position:relative;padding-top:72px}
+.hero>*:not(.wm){position:relative}
+.hero .wm{position:absolute;left:50%;top:40px;transform:translateX(-50%);font:clamp(120px,24vw,330px)/.8 Anton,Impact,sans-serif;color:transparent;-webkit-text-stroke:2px var(--hl);opacity:.25;white-space:nowrap;pointer-events:none;user-select:none}
+.hero h1{font-size:clamp(72px,12vw,128px);line-height:.9;margin:10px 0 18px}
+.hero h1 span{color:inherit}
+.hero p{color:var(--muted);font-size:20px}
+.hero .meta .ver{color:var(--hl)}
+.shot{border-radius:16px;border:0;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+/* highlights */
+.hl{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0;gap:0;margin-top:72px}
+.hl>div{padding:26px 24px;border-right:1px solid var(--line)}.hl>div:last-child{border-right:0}
+.hl h3::before{content:"";display:inline-block;width:8px;height:8px;background:var(--hl);margin-right:10px;vertical-align:2px}
+/* screenshot tiles */
+#overview{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-bottom:40px}
+#overview .hl{grid-column:1/-1;margin-bottom:56px}
+#overview .row,#overview .row.flip{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:26px;background:var(--panel);border-radius:16px;padding:34px;margin:0}
+#overview .row .shot{max-height:380px;box-shadow:none}
+#overview .row .txt{order:0}
+#overview .row h3{font-size:22px;margin:0 0 4px}#overview .row p{color:var(--muted);margin:0}
+/* pricing + faq */
+#pricing,#faq{display:grid;grid-template-columns:4fr 8fr;column-gap:72px;align-content:start;padding:80px 0;border-top:1px solid var(--line)}
+#pricing>h2,#faq>h2{grid-column:1;grid-row:1;font-size:72px;line-height:.95;margin:0 0 12px;text-align:left!important}
+#pricing>.sub,#faq>.sub{grid-column:1;grid-row:2;text-align:left!important;margin:0}
+#pricing>:not(h2):not(.sub),#faq>:not(h2):not(.sub){grid-column:2}
+#pricing .plans{grid-row:1/span 3}
+.card,.price{background:none;border:1.5px solid #fff;border-radius:16px}
+.price{text-align:left;padding:34px}.price .big{font:96px/1 Anton,Impact,sans-serif}
+.price li::before,details p a,.sub a{color:var(--hl)}
+details{background:none;border:0;border-top:1px solid var(--line);border-radius:0;margin:0;padding:0}
+details:hover,details[open]{border-color:var(--line)}
+summary{font-size:19px;font-weight:600}
+summary::after,details[open] summary::after{color:var(--hl)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--hl)}
+/* download */
+.page h1{font-size:clamp(80px,12vw,150px);line-height:.85}
+/* auth */
+.authwrap{position:relative;overflow:hidden}
+.authwrap::before{content:"CAPER";position:absolute;left:-2vw;bottom:-6vw;font:30vw/.8 Anton,Impact,sans-serif;color:transparent;-webkit-text-stroke:2px var(--hl);opacity:.2;pointer-events:none}
+.authcard{background:var(--bg)}.authcard h1{font-size:44px}
+.authcard a,.authcard .link{color:var(--hl)}
+@media(max-width:760px){
+  #overview{grid-template-columns:1fr}
+  #pricing,#faq{grid-template-columns:1fr}
+  #pricing>*,#faq>*{grid-column:1!important;grid-row:auto!important}
+  .hl>div{border-right:0;border-bottom:1px solid var(--line)}.hl>div:last-child{border-bottom:0}
+  #pricing>h2,#faq>h2{font-size:56px}
+}
+#pricing .plans,#pricing .plans.single{max-width:none;margin:0}
+.price{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;align-items:center}.price ul{grid-column:2;grid-row:1/span 3;margin:0}
+@media(max-width:760px){.price{grid-template-columns:1fr}.price ul{grid-column:1;grid-row:auto}}
